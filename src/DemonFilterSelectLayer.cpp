@@ -29,8 +29,8 @@ class $modify(GrdDemonFilterSelectLayer, DemonFilterSelectLayer) {
         handleTouchPriority(this);
         CCLayer* layer = nullptr;
 
-        CCObject* layerObj;
-        CCARRAY_FOREACH(this->getChildren(), layerObj) {
+        for (CCNode* layerObj : this->getChildrenExt()) {
+
             if (auto newObj = static_cast<CCLayer*>(layerObj)) {
                 layer = newObj;
             }

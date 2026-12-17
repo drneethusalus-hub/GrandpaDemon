@@ -57,36 +57,34 @@ class EffectsManager {
 
             CCSprite* bg = nullptr;
 
-            CCObject* obj;
-            CCARRAY_FOREACH(layer->getChildren(), obj) {
-                if (CCSprite* spr = dynamic_cast<CCSprite*>(obj)) {
-                    if (spr->getScaledContentSize().width >= CCDirector::sharedDirector()->getWinSize().width - 5) {
-                        bg = spr;
-                    }
+        for (CCNode* obj : layer->getChildrenExt()) {
+            if (CCSprite* spr = dynamic_cast<CCSprite*>(obj)) {
+                if (spr->getScaledContentSize().width >= CCDirector::sharedDirector()->getWinSize().width - 5) {
+                    bg = spr;
                 }
             }
+        }
 
-            bg->setZOrder(-10);
-            bg->setColor({75, 75, 0});
+        bg->setZOrder(-10);
+        bg->setColor({75, 75, 0});
 
-            auto winSize = CCDirector::sharedDirector()->getWinSize();
-            ccBlendFunc blending = {GL_ONE, GL_ONE};
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+        ccBlendFunc blending = {GL_ONE, GL_ONE};
 
-            float bg1_maxAlpha = 90.f;
-            float bg1_offsetAlpha = 90.f;
+        float bg1_maxAlpha = 90.f;
+        float bg1_offsetAlpha = 90.f;
 
-            float bg2_maxAlpha = 90.f;
-            float bg2_offsetAlpha = 50.f;
+        float bg2_maxAlpha = 90.f;
+        float bg2_offsetAlpha = 50.f;
 
-            CCObject* rObj;
-            CCARRAY_FOREACH(layer->getChildren(), rObj) {
-                if (CCSprite* spr = dynamic_cast<CCSprite*>(rObj)) {
-                    if (spr->getPositionY() < 1) {
-                        spr->setOpacity(50);
-                    }
-                    
+        for (CCNode* rObj : layer->getChildrenExt()) {
+            if (CCSprite* spr = dynamic_cast<CCSprite*>(rObj)) {
+                if (spr->getPositionY() < 1) {
+                    spr->setOpacity(50);
                 }
             }
+        }
+
 
             // BG 1
 
